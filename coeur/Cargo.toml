@@ -1,0 +1,17 @@
+[package]
+name = "dcs_coeur"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+license = "AGPL-3.0-only"
+description = "Le cœur de DCS : le démon dcsd"
+
+[dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "net", "time", "macros", "sync"] }
+serde = { version = "1", features = ["derive"] }
+postcard = { version = "1", features = ["alloc"] }
+rand = "0.8"
+
+# Les tests simulent des milliers de nœuds : sans optimisation, ils prennent des minutes.
+[profile.test]
+opt-level = 2
